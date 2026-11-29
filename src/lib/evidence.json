@@ -1,0 +1,29 @@
+{
+  "markets": 200,
+  "creators": 600,
+  "topN": 20,
+  "byReturn": {
+    "skilledShare": 0.18275000000000002,
+    "oosAnnual": 0.03171377241747597
+  },
+  "byEarned": {
+    "skilledShare": 0.4284999999999999,
+    "oosAnnual": 0.07250791235866579
+  },
+  "luckFeeShare": {
+    "flat": 0.81725,
+    "earned": 0.49283022681366867
+  },
+  "skilledKeep": 0.5035815904268659,
+  "refunded": 0.8214352458202987,
+  "perHundred": {
+    "flatLuck": 81.72500000000001,
+    "flatSkill": 18.275,
+    "luck": 8.494748508354752,
+    "skill": 9.361726909615339,
+    "refund": 82.14352458202987
+  },
+  "fitError": 0.041232848436133666,
+  "pairAccuracy": 0.6921278254091972,
+  "pairs": 1283
+}

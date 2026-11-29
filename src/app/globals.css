@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource-variable/dm-sans";
+
+/* "Gold Standard Universe": cool light ground, ink, gold = skill, red = luck */
+@theme {
+  --color-bg: #eceff3;
+  --color-card: #ffffff;
+  --color-well: #f4f6f8;
+  --color-ink: #0d1117;
+  --color-sub: #4f5866;
+  --color-faint: #8b93a1;
+  --color-line: #dbe0e7;
+  --color-gold: #f5b301;
+  --color-gold-deep: #9a6b00;
+  --color-red: #ef3b2d;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "DM Sans Variable", sans-serif;
+}
+
+html { background: var(--color-bg); color: var(--color-ink); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.tnum { font-variant-numeric: tabular-nums; }
+.display { font-family: var(--font-display); font-stretch: 82%; letter-spacing: -0.035em; }
+
+.card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: 22px; box-shadow: 0 1px 0 rgba(13,17,23,.04), 0 18px 40px -24px rgba(13,17,23,.25); }
+
+/* chunky buttons: a real edge underneath, sink on press */
+.btn {
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(.3,1.7,.5,1), box-shadow 140ms, background-color 150ms, color 150ms;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(3px); }
+.btn:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+.btn-ink { background: var(--color-ink); color: #fff; box-shadow: 0 5px 0 #000; }
+.btn-ink:active { box-shadow: 0 1px 0 #000; }
+.btn-gold { background: var(--color-gold); color: var(--color-ink); box-shadow: 0 5px 0 var(--color-gold-deep); }
+.btn-gold:active { box-shadow: 0 1px 0 var(--color-gold-deep); }
+.btn-red { background: var(--color-red); color: #fff; box-shadow: 0 5px 0 #a3190f; }
+.btn-red:active { box-shadow: 0 1px 0 #a3190f; }
+.btn-plain { background: #fff; color: var(--color-ink); box-shadow: 0 5px 0 var(--color-line); border: 1px solid var(--color-line); }
+.btn-plain:active { box-shadow: 0 1px 0 var(--color-line); }
+
+/* segmented control */
+.seg { display: inline-flex; padding: 4px; border-radius: 16px; background: var(--color-well); border: 1px solid var(--color-line); }
+.seg button { border-radius: 12px; padding: 8px 14px; font-weight: 700; font-size: 14px; color: var(--color-sub); cursor: pointer; transition: background-color 150ms, color 150ms, transform 140ms cubic-bezier(.3,1.7,.5,1); }
+.seg button:active { transform: scale(.95); }
+.seg button[aria-pressed="true"] { background: var(--color-ink); color: #fff; }
+
+@keyframes rise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+.rise { animation: rise 420ms cubic-bezier(.3,1.4,.5,1) both; }
+
+/* nav logo: the coin flips when you hover or focus the logo */
+.coin-logo { transform-style: preserve-3d; }
+.coin-logo-face { transition: transform 700ms cubic-bezier(.3,1.4,.5,1); transform-style: preserve-3d; }
+.group:hover .coin-logo-face, .group:focus-visible .coin-logo-face { transform: rotateY(360deg); }
